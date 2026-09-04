@@ -110,10 +110,12 @@ struct _pthread_registration_data {
 
 #define PTHREAD_TARGET_OS_IOS_ONLY (TARGET_OS_IOS && !TARGET_OS_VISION)
 
+#ifndef _PTHREAD_CONFIG_JIT_WRITE_PROTECT
 #if (TARGET_OS_OSX || PTHREAD_TARGET_OS_IOS_ONLY) && TARGET_CPU_ARM64 && !VARIANT_DYLD
 #define _PTHREAD_CONFIG_JIT_WRITE_PROTECT 1
 #else
 #define _PTHREAD_CONFIG_JIT_WRITE_PROTECT 0
+#endif
 #endif
 
 #if _PTHREAD_CONFIG_JIT_WRITE_PROTECT && !TARGET_OS_OSX
@@ -236,4 +238,3 @@ workq_markfree_threadstack(proc_t p, thread_t th, vm_map_t vmap,
 #define WORKQ_EXIT_THREAD_NKEVENT   (-1)
 
 #endif /* _SYS_PTHREAD_INTERNAL_H_ */
-

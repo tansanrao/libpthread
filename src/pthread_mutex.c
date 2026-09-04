@@ -135,9 +135,12 @@ _pthread_mutex_global_init(const char *envp[],
 	}
 
 	bool use_ulock = _PTHREAD_MTX_OPT_ULOCK_DEFAULT;
+#if !defined(PTHREAD_NO_XBS)
 	if (_os_xbs_chrooted) {
 		use_ulock = false;
-	} else {
+	} else
+#endif
+	{
 		envvar = _simple_getenv(envp, "PTHREAD_MUTEX_USE_ULOCK");
 		if (envvar) {
 			use_ulock = (envvar[0] == '1');
@@ -1891,4 +1894,3 @@ pthread_mutexattr_destroy(pthread_mutexattr_t *attr)
 	attr->sig = _PTHREAD_NO_SIG;
 	return 0;
 }
-

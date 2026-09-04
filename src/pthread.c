@@ -1368,6 +1368,9 @@ _pthread_jit_write_protect_late_init(void)
 void
 pthread_jit_write_protect_np(int enable)
 {
+#if defined(PTHREAD_NO_THREAD_SELF_RESTRICT)
+	(void)enable; /* This target has no per-thread hardware RWX restriction. */
+#else
 	if (!os_thread_self_restrict_rwx_is_supported()) {
 		return;
 	}
@@ -1390,6 +1393,7 @@ pthread_jit_write_protect_np(int enable)
 				"pthread_jit_write_protect_np() disallowed by allowlist");
 	}
 #endif // _PTHREAD_CONFIG_JIT_WRITE_PROTECT
+#endif /* PTHREAD_NO_THREAD_SELF_RESTRICT */
 }
 
 #endif // TARGET_OS_OSX
@@ -1397,7 +1401,11 @@ pthread_jit_write_protect_np(int enable)
 int
 pthread_jit_write_protect_supported_np()
 {
+#if defined(PTHREAD_NO_THREAD_SELF_RESTRICT)
+	return 0;
+#else
 	return os_thread_self_restrict_rwx_is_supported();
+#endif
 }
 
 int
